@@ -57,7 +57,11 @@ export function advisor() {
   const note = http.get(`${BASE}/v1/notes/${id}`, tagged("note"));
   if (note.json("status") === "review") {
     const base = note.json("versions").at(-1).version;
-    const res = http.put(`${BASE}/v1/notes/${id}/text`, JSON.stringify({ text: `Edited under load ${Date.now()}`, baseVersion: base }), tagged("edit"));
+    const res = http.put(
+      `${BASE}/v1/notes/${id}/text`,
+      JSON.stringify({ text: `Edited under load ${Date.now()}`, baseVersion: base }),
+      tagged("edit"),
+    );
     check(res, { "edit 200 or 409": (r) => r.status === 200 || r.status === 409 });
   }
   sleep(0.2);
@@ -66,7 +70,14 @@ export function advisor() {
 export function recommend() {
   const body = {
     clientId: pick(2000),
-    recommendation: { kind: "trade", product: "Load fund", productRisk: "medium", amount: 25000, liquidity: "daily", rationale: "Load test." },
+    recommendation: {
+      kind: "trade",
+      product: "Load fund",
+      productRisk: "medium",
+      amount: 25000,
+      liquidity: "daily",
+      rationale: "Load test.",
+    },
   };
   check(http.post(`${BASE}/v1/notes`, JSON.stringify(body), tagged("open")), { "open 201": (r) => r.status === 201 });
 }

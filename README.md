@@ -12,19 +12,19 @@ An advisor enters a client's profile and a recommendation: a product to buy, or 
 - **Review:** every edit is a new version, and a stale save (someone saved first) is refused. Approval locks one version, records who approved it and which warnings they accepted, and the note cannot change after that.
 - **Promise detector:** wording such as "guaranteed", "risk-free" or "you'll see 10% a year" is flagged in every version and blocks approval.
 
-| Method | Path | What it does |
-|---|---|---|
-| GET | `/v1/clients` | Clients, with `q`, `limit`, `offset` |
-| POST | `/v1/clients` | Add a client (accepts `Idempotency-Key`) |
-| GET, PUT | `/v1/clients/:id` | Read or change a client's profile |
-| POST | `/v1/notes` | Open a recommendation: checks it and queues the draft (accepts `Idempotency-Key`) |
-| GET | `/v1/notes` | Notes, by `status` and `clientId`, newest first, with a `before` cursor |
-| GET | `/v1/notes/:id` | A note with its checks, every version and any promising wording |
-| PUT | `/v1/notes/:id/text` | Save an edit as a new version: `{ text, baseVersion }` |
-| POST | `/v1/notes/:id/redraft` | Draft it again from the start (earlier versions stay) |
-| POST | `/v1/notes/:id/approve` | `{ approver, acknowledged: [codes] }` |
-| GET | `/v1/summary` | Notes per status |
-| GET | `/healthz`, `/readyz`, `/metrics` | Liveness, readiness, Prometheus |
+| Method   | Path                              | What it does                                                                      |
+| -------- | --------------------------------- | --------------------------------------------------------------------------------- |
+| GET      | `/v1/clients`                     | Clients, with `q`, `limit`, `offset`                                              |
+| POST     | `/v1/clients`                     | Add a client (accepts `Idempotency-Key`)                                          |
+| GET, PUT | `/v1/clients/:id`                 | Read or change a client's profile                                                 |
+| POST     | `/v1/notes`                       | Open a recommendation: checks it and queues the draft (accepts `Idempotency-Key`) |
+| GET      | `/v1/notes`                       | Notes, by `status` and `clientId`, newest first, with a `before` cursor           |
+| GET      | `/v1/notes/:id`                   | A note with its checks, every version and any promising wording                   |
+| PUT      | `/v1/notes/:id/text`              | Save an edit as a new version: `{ text, baseVersion }`                            |
+| POST     | `/v1/notes/:id/redraft`           | Draft it again from the start (earlier versions stay)                             |
+| POST     | `/v1/notes/:id/approve`           | `{ approver, acknowledged: [codes] }`                                             |
+| GET      | `/v1/summary`                     | Notes per status                                                                  |
+| GET      | `/healthz`, `/readyz`, `/metrics` | Liveness, readiness, Prometheus                                                   |
 
 Every `/v1` route needs `Authorization: Bearer <key>`, and each key sees only its own clients and notes.
 
